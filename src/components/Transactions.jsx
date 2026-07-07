@@ -1,88 +1,64 @@
-import transactions from '../data/transactions'
 import { useState } from 'react'
 import TransactionTable from './TransactionTable'
+import AddTransactionModal from './AddTransactionModal'
 
+const selectClass = "border border-gray-200 bg-white rounded-lg px-3 py-2.5 text-sm text-gray-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#1B6B45]/30 focus:border-[#1B6B45]"
 
-const Transactions = () => {
-    const [txns, setTxns] = useState(transactions)
-    const [vendor, setVendor] = useState('')
-    const [amount, setAmount] = useState('')
-    const [category, setCategory] = useState('Dining')
-    const [date, setDate] = useState('')
-    const [method, setMethod] = useState('Cash')
-    const [type, setType] = useState('expense')
+const Transactions = ({ txns, addTransaction, deleteTransaction }) => {
     const [isOpen, setIsOpen] = useState(false)
+    const [categoryFilter, setCategoryFilter] = useState('All')
+    const [methodFilter, setMethodFilter] = useState('All')
+
+    // Build the dropdown options straight from the data. `new Set(...)` removes
+    // duplicates, and we prepend 'All'. This auto-updates as new categories/methods appear.
+    const categories = ['All', ...new Set(txns.map(t => t.category))]
+    const methods = ['All', ...new Set(txns.map(t => t.method))]
+
+    const filtered = txns.filter(t =>
+        (categoryFilter === 'All' || t.category === categoryFilter) &&
+        (methodFilter === 'All' || t.method === methodFilter)
+    )
 
     return (
-        <div className="bg-white rounded-xl shadow p-6">
-            <button onClick={() => setIsOpen(true)} className="bg-[#1B6B45] text-white px-4 py-2 rounded mb-4">+ Add Transaction</button>
-
-            {isOpen && (
-                <div className="fixed inset-0 bg-black/50 flex items-center justify-center">
-                    <div className="bg-white rounded-xl p-6 w-96">
-                        <h2 className="text-lg font-bold mb-4">Add Transaction</h2>
-                        <div className="mb-4 flex flex-col gap-2">
-                            <input type="date" value={date} onChange={(e) => setDate(e.target.value)} className='border p-2 rounded' />
-                            <input
-                                placeholder="Vendor"
-                                value={vendor}
-                                onChange={(e) => setVendor(e.target.value)}
-                                className="border p-2 rounded"
-                            />
-                            <select value={category} onChange={(e) => setCategory(e.target.value)} className='border p-2 rounded'>
-                                <option value="Dining">Dining</option>
-                                <option value="Travel">Travel</option>
-                                <option value="Shopping">Shopping</option>
-                                <option value="Entertainment">Entertainment</option>
-                                <option value="Income">Income</option>
-                            </select>
-                            <select value={method} onChange={(e) => setMethod(e.target.value)} className='border p-2 rounded'>
-                                <option value="Cash">Cash</option>
-                                <option value="Visa">Visa</option>
-                                <option value="Credit Card">Credit Card</option>
-                                <option value="Debit Card">Debit Card</option>
-                                <option value="UPI">UPI</option>
-                            </select>
-                            <select value={type} onChange={(e) => setType(e.target.value)} className='border p-2 rounded'>
-                                <option value="expense">Expense</option>
-                                <option value="income">Income</option>
-                            </select>
-                            <input
-                                placeholder="Amount"
-                                value={amount}
-                                onChange={(e) => setAmount(e.target.value)}
-                                className="border p-2 rounded"
-                            />
-
-                            <button
-                                onClick={() => {
-                                    setTxns([...txns, {
-                                        id: txns.length + 1,
-                                        date: date,
-                                        vendor: vendor,
-                                        category: category,
-                                        method: method,
-                                        amount: Number(amount),
-                                        type: type,
-                                    }])
-                                    setVendor("")
-                                    setAmount("")
-                                    setDate("")
-                                    setCategory("Dining")
-                                    setMethod("Cash")
-                                    setType("expense")
-                                    setIsOpen(false)
-                                }}
-                                className="bg-[#1B6B45] text-white px-4 rounded"
-                            >
-                                Add
-                            </button>
-                            <button onClick={() => setIsOpen(false)} className="mt-2 text-gray-500">Cancel</button>
-                        </div>
-                    </div>
+        <div className="max-w-6xl">
+            {/* Page header */}
+            <div className="flex items-start justify-between gap-4 flex-wrap mb-6">
+                <div>
+                    <h1 className="text-3xl font-bold tracking-tight text-gray-900 mb-1">Transactions</h1>
+                    <p className="text-gray-500">Manage and review all your transactions.</p>
                 </div>
-            )}
-           <TransactionTable txns={txns} />
+                <button
+                    onClick={() => setIsOpen(true)}
+                    className="bg-[#1B6B45] hover:bg-[#155638] text-white font-medium px-4 py-2.5 rounded-lg shadow-sm transition-colors"
+                >
+                    + Add Transaction
+                </button>
+            </div>
+
+            {/* Filters */}
+            <div className="flex gap-3 flex-wrap mb-4">
+                <select value={categoryFilter} onChange={(e) => setCategoryFilter(e.target.value)} className={selectClass}>
+                    {categories.map(c => (
+                        <option key={c} value={c}>{c === 'All' ? 'All Categories' : c}</option>
+                    ))}
+                </select>
+                <select value={methodFilter} onChange={(e) => setMethodFilter(e.target.value)} className={selectClass}>
+                    {methods.map(m => (
+                        <option key={m} value={m}>{m === 'All' ? 'All Methods' : m}</option>
+                    ))}
+                </select>
+            </div>
+
+            {/* Table card */}
+            <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-2">
+                <TransactionTable txns={filtered} onDelete={deleteTransaction} />
+            </div>
+
+            <AddTransactionModal
+                isOpen={isOpen}
+                onClose={() => setIsOpen(false)}
+                onAdd={addTransaction}
+            />
         </div>
     )
 }

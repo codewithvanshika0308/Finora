@@ -4,10 +4,11 @@ import AddTransactionModal from './AddTransactionModal'
 
 const selectClass = "border border-gray-200 bg-white rounded-lg px-3 py-2.5 text-sm text-gray-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#1B6B45]/30 focus:border-[#1B6B45]"
 
-const Transactions = ({ txns, addTransaction, deleteTransaction }) => {
+const Transactions = ({ txns, addTransaction, deleteTransaction,editTransaction }) => {
     const [isOpen, setIsOpen] = useState(false)
     const [categoryFilter, setCategoryFilter] = useState('All')
     const [methodFilter, setMethodFilter] = useState('All')
+    const [editTxns, setEditTxns] = useState(null)
 
     // Build the dropdown options straight from the data. `new Set(...)` removes
     // duplicates, and we prepend 'All'. This auto-updates as new categories/methods appear.
@@ -18,6 +19,13 @@ const Transactions = ({ txns, addTransaction, deleteTransaction }) => {
         (categoryFilter === 'All' || t.category === categoryFilter) &&
         (methodFilter === 'All' || t.method === methodFilter)
     )
+    const editTransaction = (id) => {
+        const txnToEdit = txns.find(t => t.id === id)
+        if (txnToEdit) {
+            setEditTxns(txnToEdit)
+            setIsOpen(true)
+        }
+    }
 
     return (
         <div className="max-w-6xl">
@@ -51,13 +59,15 @@ const Transactions = ({ txns, addTransaction, deleteTransaction }) => {
 
             {/* Table card */}
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-2">
-                <TransactionTable txns={filtered} onDelete={deleteTransaction} />
+                <TransactionTable txns={filtered} onDelete={deleteTransaction} onEdit={editTransaction} />
             </div>
 
             <AddTransactionModal
                 isOpen={isOpen}
                 onClose={() => setIsOpen(false)}
                 onAdd={addTransaction}
+                editTxns={editTxns}
+                onSave={editTransaction}
             />
         </div>
     )

@@ -25,6 +25,10 @@ function App() {
   const addTransaction = (newTxn) => setTxns([...txns, { ...newTxn, id: crypto.randomUUID() }])
   const deleteTransaction = (id) => setTxns(txns.filter(t => t.id !== id))
 
+  const editTransaction = (updated) => {
+  setTxns(prev => prev.map(t => t.id === updated.id ? updated : t))
+}
+
   return (
     <div className='flex min-h-screen bg-[#F9FAFB]'>
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
@@ -43,7 +47,7 @@ function App() {
         <main className='flex-1 p-4 md:p-8'>
           <Routes>
             <Route path="/" element={<Dashboard txns={txns} />} />
-            <Route path="/transactions" element={<Transactions txns={txns} addTransaction={addTransaction} deleteTransaction={deleteTransaction} />} />
+            <Route path="/transactions" element={<Transactions txns={txns} addTransaction={addTransaction} deleteTransaction={deleteTransaction} editTransaction={editTransaction} />} />
             <Route path="/budgets" element={<Budgets txns={txns} />} />
             <Route path="/analytics" element={<Analytics txns={txns} />} />
           </Routes>

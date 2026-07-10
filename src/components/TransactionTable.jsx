@@ -1,4 +1,4 @@
-const TransactionTable = ({ txns, onDelete }) => {
+const TransactionTable = ({ txns, onDelete, onEdit }) => {
     const headClass = "px-5 py-4 text-xs font-semibold uppercase tracking-wider text-gray-500"
 
     return (
@@ -34,6 +34,15 @@ const TransactionTable = ({ txns, onDelete }) => {
                             <td className="px-5 py-4 text-gray-600">{t.method}</td>
                             <td className={`px-5 py-4 text-right font-semibold whitespace-nowrap ${t.type === "income" ? "text-green-600" : "text-red-600"}`}>
                                 {t.type === "income" ? "+" : "-"}${t.amount.toFixed(2)}
+                            </td>
+                            <td className="px-5 py-4 text-right">
+                                <button
+                                    onClick={() => onEdit(t.id)}
+                                    className="w-8 h-8 rounded-md text-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                                    aria-label="Edit transaction"
+                                >
+                                    ✎
+                                </button>
                             </td>
                             <td className="px-5 py-4 text-right">
                                 <button

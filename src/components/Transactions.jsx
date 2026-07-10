@@ -19,12 +19,11 @@ const Transactions = ({ txns, addTransaction, deleteTransaction,editTransaction 
         (categoryFilter === 'All' || t.category === categoryFilter) &&
         (methodFilter === 'All' || t.method === methodFilter)
     )
-    const editTransaction = (id) => {
-        const txnToEdit = txns.find(t => t.id === id)
-        if (txnToEdit) {
-            setEditTxns(txnToEdit)
-            setIsOpen(true)
-        }
+   const handleEdit = (id) => { 
+    const txnToEdit = txns.find(t => t.id === id)
+    if (txnToEdit) {
+        setEditTxns(txnToEdit)
+        setIsOpen(true)
     }
 
     return (
@@ -59,7 +58,7 @@ const Transactions = ({ txns, addTransaction, deleteTransaction,editTransaction 
 
             {/* Table card */}
             <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-2">
-                <TransactionTable txns={filtered} onDelete={deleteTransaction} onEdit={editTransaction} />
+                <TransactionTable txns={filtered} onDelete={deleteTransaction} onEdit={handleEdit} />
             </div>
 
             <AddTransactionModal
@@ -71,6 +70,6 @@ const Transactions = ({ txns, addTransaction, deleteTransaction,editTransaction 
             />
         </div>
     )
-}
+}}
 
 export default Transactions

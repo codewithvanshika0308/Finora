@@ -38,7 +38,7 @@ const TransactionTable = ({ txns, onDelete, onEdit }) => {
                             <td className="px-5 py-4 text-right">
                                 <button
                                     onClick={() => onEdit(t.id)}
-                                    className="w-8 h-8 rounded-md text-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-colors"
+                                    className="w-8 h-8 rounded-md text-lg text-gray-400 hover:text-green-600 hover:bg-green-50 transition-colors"
                                     aria-label="Edit transaction"
                                 >
                                     ✎

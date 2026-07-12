@@ -3,7 +3,7 @@ import { useState } from 'react'
 const inputClass = "w-full border border-gray-200 rounded-lg px-3 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1B6B45]/30 focus:border-[#1B6B45]"
 const labelClass = "block text-xs font-semibold text-gray-500 mb-1"
 
-const AddTransactionModal = ({ isOpen, onClose, onAdd, editTxns }) => {
+const AddTransactionModal = ({ isOpen, onClose, onAdd, editTxns, onSave }) => {
     const isEditing = Boolean(editTxns)
 
     const [vendor, setVendor] = useState('')
@@ -13,12 +13,13 @@ const AddTransactionModal = ({ isOpen, onClose, onAdd, editTxns }) => {
     const [method, setMethod] = useState('Cash')
     const [type, setType] = useState('expense')
 
+
     // If the modal is closed, render nothing at all.
     if (!isOpen) return null
 
     const submit = () => {
         if (isEditing && editTxns) {
-            onAdd({ ...editTxns, date, vendor, category, method, amount: Number(amount), type })
+            onSave({ ...editTxns, date, vendor, category, method, amount: Number(amount), type })
         } else {
             onAdd({ date, vendor, category, method, amount: Number(amount), type })
         }

@@ -25,6 +25,7 @@ const Transactions = ({ txns, addTransaction, deleteTransaction,editTransaction 
         setEditTxns(txnToEdit)
         setIsOpen(true)
     }
+}
 
     return (
         <div className="max-w-6xl">
@@ -70,6 +71,6 @@ const Transactions = ({ txns, addTransaction, deleteTransaction,editTransaction 
             />
         </div>
     )
-}}
+}
 
 export default Transactions
